@@ -1,0 +1,8 @@
+3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6  ./.gitattributes
+fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
+1d1a2d6d188b9e494ca2e5110c2337a3a64ce0cc7f158f0c5fdf233bc651390e  ./CITATION.cff
+bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
+bb767442beeaf9ab692b15dc4d34d9501282ff1cc8d537995c3d25156c1f846c  ./README.md
+b37fba2971a22e31cbc8c515ca43b41405d4728c076fbd2789e20bce189edeed  ./papers/elliptic-rigidity-and-price-of-reuse/Elliptic-Rigidity-and-The-Price-of-Reuse.pdf
+8985186341448ddd6b832a1a0db11f1fc506aa0230206658fa799f883ca2e302  ./papers/elliptic-rigidity-and-price-of-reuse/Elliptic-Rigidity-and-The-Price-of-Reuse.tex
+7f46caf3346e5503893eda7338bfd3e69e85831eb7d2222eb3928dfb5b7d0048  ./papers/elliptic-rigidity-and-price-of-reuse/PROOF-AUDIT.md

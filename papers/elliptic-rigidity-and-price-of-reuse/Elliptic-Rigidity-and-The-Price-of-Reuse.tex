@@ -1,0 +1,621 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\divr}{div}
+\DeclareMathOperator{\Supp}{Supp}
+
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries Elliptic Rigidity of Shared Prime Support\\and the Sharp Price of Reuse}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Normalize rational additions to $x+(1-x)=1$ ($x=A/C\in\Q\setminus\{0,1\}$ in lowest terms), with logarithmic height $h(x)=\log\max(|A|,|C|)$, prime support $S(x)=\{p : p\mid AC(A-C)\}$, and log-weight $w(\mathcal P)=\sum_{p\in\mathcal P}\log p$. Assuming OpenAI's effective truncated Vojta inequality (December~11, 2026, Theorem~A), we classify completely when multiple $3$-full additions---or more generally additions whose primes of orders $1$ and $2$ have negligible weight $o(h(x))$---can share a positive fraction of their prime support.
+
+First, for any two escaping such additions with limiting height ratio $r=\lim h(y)/h(x)\in(0,\infty)$ and normalized overlap $\rho=\lim w(S(x)\cap S(y))/\sqrt{h(x)h(y)}>0$, we prove $(r,\rho)=(a^2/b^2,\,1/(ab))$ for coprime positive integers $a,b$, and eventually (up to permuting $\{0,1,\infty\}$ on each target) $x=L_b(t)$ and $y=L_a(t)$ for a common rational $t$, where $L_n$ is the degree-$n^2$ rational map induced by multiplication by $n$ on the elliptic curve $E:Y^2=X^3+1$ under $\pi(X,Y)=(Y+1)/2$. Every coprime $(a,b)$ is realized by genuine $3$-full triples. Second, any finite connected overlap family glues onto a single cubic twist $E_D:Y^2=X^3+D^2$ and a single rational parameter $t$, with exact subset intersection weights $\gcd(n_i)^2 T+o(T)$. Combining this with an unconditional divisibility concentration theorem for the zeta distribution, we determine the exact sharp union price for $k$ distinct additions: $w(\bigcup_{i=1}^k S(x_i))\ge (B_k^{-1}-o(1))\sum_{i=1}^k h(x_i)$ where $B_k=\sum_{j=1}^k j^{-2}$ (hence $\ge (6/\pi^2-o(1))\sum h(x_i)$ for all $k$), with asymptotic equality uniquely forcing the multipliers $M/1,M/2,\dots,M/k$, $M=\lcm(1,\dots,k)$. Third, on any moving rational elliptic line we remove the bound on the number of multipliers entirely, recovering the full prime-incidence distribution uniformly with explicit shallow-prime error. Finally, we extend the classification to all critical multiplicity triples $(3,3,3)$, $(2,3,6)$, and $(2,4,4)$ and prove that a computable positive shallow-prime tolerance $\delta(\tau)>0$ still forces exact membership on these elliptic correspondences.
+\end{abstract}
+
+\noindent\textbf{Keywords:} $abc$ conjecture, Vojta's conjecture, $3$-full triples, shared prime support, elliptic curves, cubic differentials, zeta distribution concentration.\\
+\textbf{MSC 2020:} 11G05, 11D41, 11J97, 14G40, 60C05.
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and main results}\label{sec:intro}
+% ==============================================================================
+
+Write a primitive rational addition as $x+(1-x)=1$ with $x=A/C\in\Q\setminus\{0,1\}$ in lowest terms ($\gcd(A,C)=1$, $C>0$). Define its logarithmic projective height, prime support, and logarithmic weight measure by
+\[
+  h(x) = \log\max(|A|,|C|), \qquad
+  S(x) = \{p \text{ prime} : p \mid AC(A-C)\}, \qquad
+  w(\mathcal P) = \sum_{p\in\mathcal P} \log p.
+\]
+The \emph{order} of a prime $p\in S(x)$ is $v_p(AC(A-C))$. A rational addition is \emph{$3$-full} if every $p\in S(x)$ has order at least $3$; more generally, we measure its \emph{shallow-prime weight} by
+\[
+  U(x) = w\bigl(\{p\in S(x) : v_p(AC(A-C)) \in \{1,2\}\}\bigr).
+\]
+Effective $abc$ forces $w(S(x))\ge (1-o(1))h(x)$, whereas $U(x)=o(h(x))$ forces $w(S(x))\le (1+o(1))h(x)$ and concentrates almost all prime support on primes of exact order $3$ (cf.\ \cite{OpenAIBeal2026} for single $3$-full triples). Here we ask a structural inverse question: \emph{when can two or more such additions reuse the same primes?}
+
+Consider the $j=0$ elliptic curve and its $\mu_3$-quotient morphism
+\[
+  E : Y^2 = X^3 + 1, \qquad \pi(X,Y) = \frac{Y+1}{2},
+\]
+which sends the three $\mu_3$-fixed points $T_0=\{O,(0,1),(0,-1)\}$ to the three marks $\{\infty,1,0\}\subset\PP^1$ with ramification index $3$ at each. Multiplication by $n\in\Z_{\ge 1}$ commutes with the automorphism $(X,Y)\mapsto(\zeta_3 X, Y)$, so it descends to a unique rational map $L_n:\PP^1\to\PP^1$ of degree $n^2$ defined over $\Q$ satisfying $L_n\circ\pi=\pi\circ[n]$. Let $S_3$ act on $\PP^1\setminus\{0,1,\infty\}$ by the six cross-ratio permutations of $\{0,1,\infty\}$ (generated by $z\mapsto 1-z$ and $z\mapsto 1/z$), which preserve $S(x)$ and all prime orders and change $h(x)$ by $O(1)$.
+
+Throughout this paper, all arithmetic theorems assume OpenAI's effective truncated Vojta inequality \cite[Theorem~A]{OpenAIVojta2026} (recalled in Section~\ref{sec:prelim}); our divisibility concentration theorem (Theorem~\ref{thm:conc}) is completely unconditional.
+
+\begin{mainthm}[Complete two-reading elliptic rigidity]\label{thm:A}
+Assume \cite[Theorem~A]{OpenAIVojta2026}. Let $(x_m,y_m)$ be a sequence in $(\Q\setminus\{0,1\})^2$ with $h(x_m),h(y_m)\to\infty$ and $U(x_m)=o(h(x_m))$, $U(y_m)=o(h(y_m))$. Suppose the limits
+\[
+  r = \lim_{m\to\infty} \frac{h(y_m)}{h(x_m)} \in (0,\infty),
+  \qquad
+  \rho = \lim_{m\to\infty} \frac{w(S(x_m)\cap S(y_m))}{\sqrt{h(x_m)h(y_m)}}
+\]
+exist. Then $\rho=0$ occurs at every $r\in(0,\infty)$, and the complete set of positive possibilities is
+\[
+  (r,\rho) = \biggl(\frac{a^2}{b^2},\; \frac{1}{ab}\biggr), \qquad a,b\in\Z_{\ge 1},\quad \gcd(a,b)=1.
+\]
+Moreover, whenever $\rho>0$, for all sufficiently large $m$ there exist permutations $\sigma_m,\tau_m\in S_3$ and a rational number $t_m\in\Q$ such that
+\[
+  x_m = \sigma_m(L_b(t_m)), \qquad y_m = \tau_m(L_a(t_m)).
+\]
+Every listed pair $(r,\rho)$ (and $\rho=0$ at every $r>0$) is attained by genuine $3$-full triples. The same classification holds counting only shared primes $p>3$ of exact order $3$ on both sides.
+\end{mainthm}
+
+For a finite family of $k$ escaping additions with comparable heights $h(x_{i,m})\asymp H_m\to\infty$, $U(x_{i,m})=o(H_m)$, and convergent normalized heights and pairwise overlaps, form the \emph{overlap graph} on $\{1,\dots,k\}$ by joining $i$ and $j$ whenever $\lim w(S(x_{i,m})\cap S(x_{j,m}))/H_m > 0$. Set $B_k=\sum_{j=1}^k j^{-2}$ and recall the second Jordan totient $J_2(d)=d^2\prod_{p\mid d}(1-p^{-2})$.
+
+\begin{mainthm}[Simultaneous gluing, exact $1/B_k$ price, and unique minimizer]\label{thm:B}
+Assume \cite[Theorem~A]{OpenAIVojta2026}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textup{(Simultaneous gluing)} Every connected component $K$ of the overlap graph is complete. It carries fixed positive integers $(n_i)_{i\in K}$ with $\gcd(n_i:i\in K)=1$ and a moving rational parameter $t_m$ such that eventually $x_{i,m}=\sigma_{i,m}(L_{n_i}(t_m))$ ($\sigma_{i,m}\in S_3$) for all $i\in K$. Writing $T_m=h(t_m)$, every nonempty subset $I\subseteq K$ satisfies
+  \[
+    h(x_{i,m}) = n_i^2 T_m + O(1),
+    \qquad
+    w\biggl(\bigcap_{i\in I} S(x_{i,m})\biggr) = \gcd(n_i : i\in I)^2\, T_m + o(T_m),
+  \]
+  while intersections across distinct components have weight $o(H_m)$.
+  \item \textup{(Sharp price and unique minimizer)} Fix $k\ge 1$. For any sequence of $k$-tuples $(x_{1,m},\dots,x_{k,m})$ whose entries are pairwise inequivalent under $S_3$, with $H_m=\sum_{i=1}^k h(x_{i,m})\to\infty$ and $\sum_{i=1}^k U(x_{i,m})=o(H_m)$, the union weight $W_m$ of primes $p>3$ appearing at exact order $3$ in at least one $x_{i,m}$ satisfies
+  \[
+    W_m \ge \bigl(B_k^{-1} - o(1)\bigr) H_m
+    \quad\text{(and hence } W_m \ge (6/\pi^2 - o(1)) H_m\text{)}.
+  \]
+  The constant $B_k^{-1}$ is sharp even for genuine $3$-full triples. If $W_m/H_m\to B_k^{-1}$, then eventually (up to reordering the $k$ entries and permuting $\{0,1,\infty\}$ on each)
+  \[
+    \bigl(x_{1,m},\dots,x_{k,m}\bigr) = \bigl(L_M(t_m),\, L_{M/2}(t_m),\,\dots,\, L_{M/k}(t_m)\bigr),
+    \qquad M = \lcm(1,\dots,k),
+  \]
+  for a single rational parameter $t_m$.
+\end{enumerate}
+\end{mainthm}
+
+To remove the fixed-$k$ restriction along an elliptic family, consider at each step a non-preperiodic rational $t$ (for $L_2$), an arbitrary finite nonempty set $A\subset\Z_{\ge 1}$, and $x_n=L_n(t)$ ($n\in A$). Define the canonical height $T=\lim_{j\to\infty} 4^{-j} h(L_{2^j}(t))$, total height $H=\sum_{n\in A} h(x_n)$, total shallow weight $U=\sum_{n\in A} U(x_n)$, and for each $d$ dividing some element of $A$ (written $d\mid A$), let $M_d$ be the log-weight of primes $p>3$ whose \emph{first} appearance in $S(L_j(t))$ ($j\ge 1$) occurs at $j=d$. Put $F(z)=\sqrt{z}(1+\log^+(1/z))$ with $F(0)=0$.
+
+\begin{mainthm}[Uniform prime distribution on a moving elliptic line]\label{thm:C}
+Assume \cite[Theorem~A]{OpenAIVojta2026}. Uniformly over all non-preperiodic $t\in\Q$ and all finite nonempty $A\subset\Z_{\ge 1}$ as $H\to\infty$,
+\[
+  \sum_{d\mid A} \bigl|M_d - T J_2(d)\bigr| \le C H F(U/H) + o(H),
+\]
+for an absolute constant $C>0$. Consequently, the union weight $W$ (either of all primes or of exact-third-order primes $p>3$) satisfies
+\[
+  W = T \sum_{d\mid A} J_2(d) + O\bigl(H F(U/H)\bigr) + o(H)
+  \;\ge\; \frac{H}{B_{|A|}} - O\bigl(H F(U/H)\bigr) - o(H),
+\]
+independently of $|A|$, the size of labels in $A$, or the rank of the twist containing $t$.
+\end{mainthm}
+
+Finally, we generalize from $(3,3,3)$ to arbitrary prescribed minimum orders $(m_0,m_1,m_\infty)\in\Z_{\ge 2}^3$ at $\{0,1,\infty\}$. Since each slot can pay at most $h/m_i+o(h)$ in prime support while effective $abc$ requires at least $h-o(h)$, escape requires $\sum 1/m_i\ge 1$. At criticality $\sum 1/m_i=1$, the unordered triples are $(3,3,3)$, $(2,3,6)$, and $(2,4,4)$, associated with the elliptic quotients in Table~\ref{tab:critical}. Write $U_i$ for the weight of contacts strictly below the prescribed slot order on the $i$-th reading.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Orders at $(0,1,\infty)$ & Curve $E$ & Quotient reading $\pi$ & Quotient degree $l$ \\
+\midrule
+$(3,3,3)$ & $Y^2=X^3+1$ & $(Y+1)/2$ & $3$ \\
+$(3,2,6)$ & $Y^2=X^3+1$ & $-X^3$ & $6$ \\
+$(4,2,4)$ & $Y^2=X^3-X$ & $X^2$ & $4$ \\
+\bottomrule
+\end{tabular}
+\caption{Critical three-mark multiplicity triples and their $\mu_l$-quotient maps.}\label{tab:critical}
+\end{table}
+
+\begin{mainthm}[Critical multiplicity triples and positive-tolerance stability]\label{thm:D}
+Assume \cite[Theorem~A]{OpenAIVojta2026}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textup{(Critical height-ratio spectrum)} If two escaping critical additions with $U_i=o(h_i)$ have limiting ratio $r=\lim h_2/h_1\in(0,\infty)$ and share positive limiting prime weight relative to $h_1$, then the complete set of possible ratios $r$ (with $q\in\Q_{>0}$) is:
+  \[
+    (333,333)\!: q^2;\quad
+    (236,236)\!: q^2, 3q^2;\quad
+    (244,244)\!: q^2, 2q^2;\quad
+    (333,236)\!: 2q^2, 6q^2;
+  \]
+  and no positive overlap is possible between $(244)$ and either $(333)$ or $(236)$. All listed ratios occur with exceptional primes confined to a fixed finite set.
+  \item \textup{(Positive shallow-prime tolerance)} Fix any pair of critical types and any rational $\tau\in(0,\tfrac12)$. There is a computable rational $\delta(\tau)>0$ such that every sufficiently large pair satisfying
+  \[
+    w(S(x_1)\cap S(x_2)) \ge \tau(h_1+h_2), \qquad U_1+U_2 \le \delta(\tau)(h_1+h_2)
+  \]
+  lies on the exact elliptic correspondences of Theorem~\ref{thm:crit-geom} with a common marked point. In particular, in the $(3,3,3)$ case every such pair has $x_1=\sigma_1(L_b(t))$, $x_2=\sigma_2(L_a(t))$ for rational $t$ and coprime $(a,b)$ from a fixed finite list.
+\end{enumerate}
+\end{mainthm}
+
+% ==============================================================================
+\section{Self-contained Diophantine preliminaries}\label{sec:prelim}
+% ==============================================================================
+
+We recall the sole non-classical input used in this paper (cf.\ \cite{Vojta1987,Vojta1998}):
+
+\begin{theorem}[Effective Truncated Vojta Inequality {\cite[Theorem~A]{OpenAIVojta2026}}]\label{thm:vojta}
+Let $X/\Q$ be a smooth projective geometrically integral variety, $D\subset X$ a reduced normal-crossings divisor defined over $\Q$, $A$ an ample divisor on $X$, and $S$ a finite set of places of $\Q$ containing $\infty$. Fix a rational $\varepsilon>0$. There exist a computable proper Zariski-closed subset $Z\subsetneq X$ and a computable constant $C>0$ such that for every $P\in (X\setminus(D\cup Z))(\Q)$,
+\[
+  h_{K_X+D}(P) \le N^{(1)}_S(D; P) + \varepsilon\, h_A(P) + C,
+\]
+where $N^{(1)}_S(D; P)$ is the truncated prime-contact counting function summing $\log p$ over all rational primes $p\notin S$ at which $P$ meets $D$ in an integral model of $(X,D)$ over $\Z_S$.
+\end{theorem}
+
+We immediately deduce the three tools used throughout Sections~\ref{sec:two-reading}--\ref{sec:critical}.
+
+\begin{lemma}[Effective $abc$]\label{lem:abc}
+For every rational $\varepsilon>0$ there exists a computable constant $C_\varepsilon>0$ such that for all $x\in\Q\setminus\{0,1\}$,
+\[
+  (1-\varepsilon) h(x) \le w(S(x)) + C_\varepsilon.
+\]
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:vojta} to $X=\PP^1$, $D=[0]+[1]+[\infty]$, $A=[\infty]$, and $S=\{\infty\}$. Since $\deg(K_{\PP^1}+D)=-2+3=1$, $h_{K_{\PP^1}+D}(x)=h(x)+O(1)$, and $N^{(1)}_{\{\infty\}}(D;x)=w(S(x))$. Any proper closed subset $Z\subsetneq\PP^1$ is finite and absorbed into $C_\varepsilon$.
+\end{proof}
+
+\begin{lemma}[Joint radical inequality on $(\PP^1)^s$]\label{lem:joint}
+Fix $s\ge 1$ and rational $\eta>0$. There exist a computable proper Zariski-closed subset $Z\subsetneq(\PP^1)^s$ and a computable constant $C_\eta>0$ such that for every tuple $(x_1,\dots,x_s)\in((\PP^1\setminus\{0,1,\infty\})^s\setminus Z)(\Q)$,
+\[
+  \sum_{i=1}^s (1-\eta) h(x_i) \le w\biggl(\bigcup_{i=1}^s S(x_i)\biggr) + C_\eta.
+\]
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:vojta} to $X=(\PP^1)^s$, the strict normal-crossings boundary divisor $D=\sum_{i=1}^s \pi_i^*([0]+[1]+[\infty])$, the ample divisor $A=\sum_{i=1}^s \pi_i^*([\infty])$, and $S=\{\infty\}$. Since $K_X=\sum_i \pi_i^*(K_{\PP^1})$, the log-canonical divisor $K_X+D=\sum_i \pi_i^*([\infty])$ has height $\sum_i h(x_i)+O(1)$. On the standard product model $(\PP^1_\Z)^s$, a point $(x_1,\dots,x_s)$ meets $D$ modulo $p$ precisely when $p\in\bigcup_{i=1}^s S(x_i)$, so $N^{(1)}_{\{\infty\}}(D;x_1,\dots,x_s)=w(\bigcup_i S(x_i))$.
+\end{proof}
+
+\begin{lemma}[Truncated curve inequality]\label{lem:curve}
+Let $C/\Q$ be a smooth projective geometrically integral curve of genus $g=g(C)$, let $f_1,\dots,f_s:C\to\PP^1$ be nonconstant $\Q$-morphisms, and let $D=\bigl(\bigcup_{i=1}^s f_i^{-1}(\{0,1,\infty\})\bigr)_{\mathrm{red}}$ be the reduced union of their marked fibres.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item If $g\ge 2$, then $C(\Q)$ is finite.
+  \item Suppose $C(\Q)$ is infinite (so $g\in\{0,1\}$), and let $T$ be a height on $C$ normalized to degree $1$ (so $h_B(y)=(\deg B)T(y)+o(T(y))$ for every divisor $B$ on $C$ as $T(y)\to\infty$; see \cite[Part~B]{HindrySilverman2000}). Spreading out $(C,D,f_1,\dots,f_s)$ over $\Z_S$ for a sufficiently large finite set of places $S$ keeps all distinct geometric points of $D$ disjoint modulo every $p\notin S$ and preserves reduction compatibility with each $f_i$. Consequently, for every sequence $y\in(C\setminus D)(\Q)$ with $T(y)\to\infty$:
+  \begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+    \item for every closed point $Q\in D$ of degree $l=[k(Q):\Q]$, the sum of local contacts $\sum_{p\notin S} i_p(y,Q)\log p$ is at most $(l+o(1))T(y)$, and whenever $Q\in f_i^{-1}(\{0,1,\infty\})$, for each $p\notin S$ meeting $Q$ we have $v_p(f_i(y)\text{-mark}) = e_Q(f_i)\, i_p(y,Q)$, where $e_Q(f_i)$ is the ramification index of $f_i$ at $Q$;
+    \item the truncated union prime weight satisfies
+    \[
+      \bigl(2g - 2 + \deg D - o(1)\bigr) T(y) \;\le\; w\biggl(\bigcup_{i=1}^s S(f_i(y))\biggr) \;\le\; \bigl(\deg D + o(1)\bigr) T(y).
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(i) follows from Theorem~\ref{thm:vojta} on $C$ with empty boundary $D=\varnothing$, since $\deg K_C=2g-2>0$ is ample and $N^{(1)}(\varnothing;y)=0$. For~(ii), the upper bound on $\sum_{p\notin S} i_p(y,Q)\log p\le h_Q(y)+O(1)=(l+o(1))T(y)$ follows from nonnegativity of local heights away from $S$ and lower boundedness of archimedean/bad-place terms \cite[Part~B]{HindrySilverman2000}; summing over $Q\in D$ yields the upper bound on $w(\bigcup_i S(f_i(y)))=N^{(1)}_S(D;y)+O(1)$. Applying Theorem~\ref{thm:vojta} to $(C,D)$ with $\deg(K_C+D)=2g-2+\deg D$ and letting $\varepsilon\to 0$ gives the lower bound.
+\end{proof}
+
+% ==============================================================================
+\section{Two-reading elliptic rigidity and 3-full realizations}\label{sec:two-reading}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:A}.
+
+\subsection{Equality forces the ramification}
+
+For any $x=A/C\in\Q\setminus\{0,1\}$ in lowest terms, $|AC(A-C)|\le 2\max(|A|,|C|)^3$, so
+\[
+  3 w(S(x)) - 2 U(x) \;\le\; \sum_{p\in S(x)} v_p(AC(A-C))\log p \;=\; \log|AC(A-C)| \;\le\; 3h(x) + \log 2.
+\]
+Combining this with Lemma~\ref{lem:abc} and $U(x)=o(h(x))$ yields
+\begin{equation}\label{eq:exact-bill}
+  w(S(x)) = h(x) + o(h(x)),
+\end{equation}
+and subtracting $3w(S(x))$ from $\log|AC(A-C)|$ shows that the weight of primes of order strictly greater than $3$ is also $o(h(x))$. Thus almost all prime weight lies on primes of exact order $3$, and excluding $p\in\{2,3\}$ changes $w$ by at most $\log 6$.
+
+Now let $(x_m,y_m)$ satisfy the hypotheses of Theorem~\ref{thm:A} with $r=\lim h(y_m)/h(x_m)\in(0,\infty)$ and $\rho>0$. Then by \eqref{eq:exact-bill},
+\[
+  w(S(x_m)\cup S(y_m)) = w(S(x_m)) + w(S(y_m)) - w(S(x_m)\cap S(y_m))
+  = \biggl(1 - \frac{\rho\sqrt{r}}{1+r} + o(1)\biggr)\bigl(h(x_m)+h(y_m)\bigr).
+\]
+Choosing $0 < \eta < \rho\sqrt{r}/(1+r)$ in Lemma~\ref{lem:joint} for $s=2$ traps all sufficiently large pairs $(x_m,y_m)$ in a computable proper closed subset $Z\subsetneq\PP^1\times\PP^1$. Since $h(x_m),h(y_m)\to\infty$, only finitely many pairs can lie on horizontal or vertical lines or isolated points of $Z$. Every remaining pair lies on one of finitely many irreducible curves in $Z$ whose two coordinate projections are nonconstant.
+
+Pass to a subsequence lying on one such curve, which must be geometrically irreducible (as it contains infinitely many rational points), and let $C/\Q$ be its smooth projective normalization, with nonconstant coordinate morphisms $f,g:C\to\PP^1$ of degrees $d_f,d_g$ generating the function field $\Q(C)$. Away from finitely many points, normalization is an isomorphism, so $C(\Q)$ is infinite; by Lemma~\ref{lem:curve}(i), $g_C=g(C)\in\{0,1\}$. Let $T$ be a degree-$1$ normalized height on $C$, so $h(f(y))=d_f T+o(T)$ and $h(g(y))=d_g T+o(T)$.
+
+Let $D_f=f^{-1}(\{0,1,\infty\})_{\mathrm{red}}$ and write $e_P$ for the ramification index of $f$ at a geometric point $P\in D_f$. For any closed point $Q\in D_f$ of degree $l$ (all of whose geometric points share the same $e_Q$), outside the finite bad set $S$ of Lemma~\ref{lem:curve}(ii), every prime $p\notin S$ meeting $Q$ has target order $e_Q i_p(y,Q)$. Ignoring primes in $U(f(y))$ (which contribute $o(T)$ globally), every surviving prime meeting $Q$ must satisfy $e_Q i_p(y,Q)\ge 3$, i.e., $i_p(y,Q)\ge \lceil 3/e_Q\rceil$. Hence the truncated prime weight contributed by $Q$ is at most $(l/\lceil 3/e_Q\rceil + o(1))T$. Summing over all $Q\in D_f$ (equivalently over geometric points $P\in D_f$), and combining Lemma~\ref{lem:curve}(ii) with Riemann--Hurwitz ($2g_C-2 = -2d_f + \sum_{P\in D_f}(e_P-1) + \sum_{R\notin D_f}(e_R-1) = d_f - \deg D_f + \sum_{R\notin D_f}(e_R-1)$), we obtain the chain
+\begin{equation}\label{eq:ram-chain}
+  d_f \;\le\; 2g_C - 2 + \deg D_f \;\le\; \frac{w(S(f(y)))}{T} + o(1)
+  \;\le\; \sum_{P\in D_f} \frac{1}{\lceil 3/e_P\rceil} + o(1)
+  \;\le\; \sum_{P\in D_f} \frac{e_P}{3} \;=\; d_f.
+\end{equation}
+Equality must hold at every step:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=2pt]
+  \item $f$ is unramified outside $D_f$ (from $2g_C-2+\deg D_f = d_f$);
+  \item $e_P\in\{1,3\}$ for every geometric point $P\in D_f$ (since $1/\lceil 3/e\rceil = e/3$ iff $e\in\{1,3\}$);
+  \item each closed point $Q\in D_f$ of degree $l_Q$ contributes $(l_Q e_Q/3 + o(1))T$ to $w(S(f(y)))$, i.e., $l_Q T/3+o(T)$ if $e_Q=1$ and $l_Q T+o(T)$ if $e_Q=3$ (equivalently, $(e_P/3+o(1))T$ per geometric point $P\in D_f$ when summed over Galois-invariant sets).
+\end{enumerate}
+Writing $s_f$ for the number of simple marks ($e_P=1$) and $t_f$ for the number of triple marks ($e_P=3$) in $D_f$, we have $s_f+3t_f=3d_f$ and $s_f+t_f=\deg D_f=d_f+2-2g_C$, whence
+\[
+  s_f = 3(1 - g_C).
+\]
+Identical conclusions hold for $g$, with $s_g=3(1-g_C)$ simple marks.
+
+Next, form the reduced union $D=(D_f\cup D_g)_{\mathrm{red}}$, and let $s(D)$ be the number of geometric points of $D$ that are simple for $f$ or for $g$. Each such point contributes at most $(1/3+o(1))T$ to $w(S(f(y))\cup S(g(y)))$, while every other point of $D$ contributes at most $(1+o(1))T$. Applying Lemma~\ref{lem:curve}(ii) to $(C,D)$ yields
+\[
+  2g_C - 2 + \deg D \;\le\; \frac{w(S(f(y))\cup S(g(y)))}{T} + o(1) \;\le\; \deg D - \frac{2}{3} s(D) + o(1),
+\]
+whence $s(D)\le 3(1-g_C)$. Since the simple marks of $f$ and of $g$ each have cardinality $3(1-g_C)$ and their union has size $s(D)\le 3(1-g_C)$, \emph{the simple marks of $f$ and $g$ coincide}. Moreover, $D_f\cap D_g\ne\varnothing$, because disjoint marked divisors would have disjoint reductions outside $S$ and hence $w(S(f(y))\cap S(g(y)))=O(1)$, contradicting $\rho>0$.
+
+\subsection{The cubic differential forces elliptic multiplication}
+
+On $\PP^1$ consider the rational cubic differential
+\[
+  \Omega = \frac{(\mathrm{d}z)^3}{z^2(z-1)^2},
+\]
+whose divisor is $-2([0]+[1]+[\infty])$. At any geometric point $P\in C$, the pullback $f^*\Omega$ has order $0$ if $P\notin D_f$ (since $f$ is unramified off $D_f$) and order $3(e_P-1)-2e_P = e_P-3$ if $P\in D_f$. Since $e_P\in\{1,3\}$, the divisor of $f^*\Omega$ is precisely $-2\sum_{e_P(f)=1}[P]$, supported solely on the simple marks of $f$. Because $f$ and $g$ have the exact same simple marks,
+\[
+  \divr(f^*\Omega) = \divr(g^*\Omega).
+\]
+Since $C$ is geometrically integral and $f,g,\Omega$ are defined over $\Q$, there is a nonzero rational constant $\kappa\in\Q^*$ with $g^*\Omega = \kappa\, f^*\Omega$. The positive area form $|\Omega|^{2/3} = |z|^{-4/3}|z-1|^{-4/3}\,|\mathrm{d}z\wedge\mathrm{d}\bar z|$ has integrable singularities on $\PP^1(\C)$ (as $-4/3>-2$), so integrating over $C(\C)$ yields
+\[
+  d_g \int_{\PP^1(\C)} |\Omega|^{2/3} = \int_{C(\C)} |g^*\Omega|^{2/3} = |\kappa|^{2/3} \int_{C(\C)} |f^*\Omega|^{2/3} = |\kappa|^{2/3} d_f \int_{\PP^1(\C)} |\Omega|^{2/3}.
+\]
+Thus $|\kappa|^{2/3} = d_g/d_f\in\Q_{>0}$. Since $\kappa\in\Q^*$, the cube root $|\kappa|^{1/3}$ is rational, say $a/b$ in lowest terms ($a,b\in\Z_{\ge 1}$, $\gcd(a,b)=1$). Consequently, $r = d_g/d_f = a^2/b^2$.
+
+Pick a common marked point $P_0\in D_f\cap D_g$. Permute $\{0,1,\infty\}$ on each target independently so that $f(P_0)=g(P_0)=\infty$. Each $S_3$-permutation multiplies $\Omega$ by $\pm 1$ (since both $z\mapsto 1-z$ and $z\mapsto 1/z$ negate $\Omega$, i.e., $\sigma^*\Omega=\operatorname{sgn}(\sigma)\Omega$ for all $\sigma\in S_3$); applying $z\mapsto 1-z$ on one target if necessary makes $\kappa = (a/b)^3$.
+
+Consider the elliptic curve $E:Y^2=X^3+1$ with $\pi(X,Y)=(Y+1)/2$, whose fibre over $\infty$ consists solely of the origin $O$, with ramification index $3$. By the divisor calculation above, $\pi^*\Omega$ has divisor $0$, so $\pi^*\Omega = c\,\omega_E^{\otimes 3}$ for an invariant differential $\omega_E$ on $E$ and $c\in\Q^*$. On a small simply connected sector of $C(\C)$ approaching $P_0$, lift $f$ and $g$ analytically through $\pi$ and then via the uniformization of $E(\C)$ to local coordinates $u,v\to 0$ (where $\omega_E=\mathrm{d}u$). Then $(\mathrm{d}v)^3=(a/b)^3(\mathrm{d}u)^3$. Adjusting the lift $v$ by a cube root of unity (which acts trivially on $\pi$) gives $\mathrm{d}v=(a/b)\mathrm{d}u$, hence $v=(a/b)u$ since $u,v\to 0$. Putting $t=\pi(u/b)$, an entire analytic arc of the curve $(f,g)(C)$ lies on the algebraic curve parametrized by $t\mapsto (L_b(t),L_a(t))$, so the two irreducible algebraic curves coincide.
+
+This parametrization $\Phi(t)=(L_b(t),L_a(t))$ is birational onto its image: if two generic points $P,Q\in E(\bar\Q)$ satisfy $\pi([b]Q)=\pi([b]P)$ and $\pi([a]Q)=\pi([a]P)$, then $[b]Q=\zeta_3^i [b]P$ and $[a]Q=\zeta_3^j [a]P$ for some $i,j\in\Z/3$. Multiplying by $a$ and $b$ gives $(\zeta_3^i-\zeta_3^j)[ab]P=O$, forcing $i=j$ (as $\zeta_3^i-\zeta_3^j$ is an isogeny for $i\ne j$). Since $\gcd(a,b)=1$, choosing $u,v\in\Z$ with $ua+vb=1$ gives $Q=\zeta_3^i P$, so $\pi(Q)=\pi(P)$. Hence $C\cong\PP^1$ over $\Q$ (ruling out $g_C=1$!), and away from finitely many points every rational pair on the curve is $(L_b(t),L_a(t))$ for $t\in\Q$.
+
+Finally, compute the overlap $\rho$: a point $P\in E(\bar\Q)$ has both $[a]P\in T_0$ and $[b]P\in T_0$ iff $P\in T_0$ (by B\'ezout, since $T_0=\ker(1-\zeta_3)$ is a subgroup). Thus $D_f\cap D_g$ consists of exactly the three marks $\{0,1,\infty\}$ on the $t$-line, each of which is simple for both $L_b$ and $L_a$ (as multiplication is \'etale on $E$). By~(c) above, each of the three common marks contributes $T/3+o(T)$ to $w(S(x_m)\cap S(y_m))$, giving
+\[
+  w(S(x_m)\cap S(y_m)) = T + o(T), \qquad h(x_m) = b^2 T + O(1), \qquad h(y_m) = a^2 T + O(1),
+\]
+so $\rho = T/\sqrt{a^2 b^2 T^2} = 1/(ab)$. Since $Z$ has only finitely many curve components, this establishes necessity for the entire sequence.
+
+\subsection{Genuine 3-full realizations}
+
+Take the cubic twist $E': Y^2 = X^3 + 9$ with $\pi'(X,Y) = (Y+3)/6$. Over $\bar\Q$, scaling $(X,Y)\mapsto(3^{2/3}X, 3Y)$ identifies $(E,\pi)$ with $(E',\pi')$ and commutes with multiplication, so $\pi'\circ[n] = L_n\circ\pi'$. The rational point $P=(-2,1)\in E'(\Q)$ has infinite order: its double is $[2]P=(40,-253)$, whose $Y$-coordinate squared does not divide the discriminant $\Delta(E')=-432\cdot 81$ (contradicting the Nagell--Lutz theorem \cite[Ch.~VIII]{Silverman2009}).
+
+For every prime $p>3$ and every rational point $(X,Y)\in E'(\Q)\setminus\{O,(0,\pm 3)\}$, the identity $(Y-3)(Y+3)=X^3$ shows that every positive valuation at $\{0,1,\infty\}$ of $\pi'(X,Y)=(Y+3)/6$ is divisible by $3$: if $X,Y$ are $p$-integral, then $Y-3$ and $Y+3$ cannot both vanish modulo $p$ (their difference is $6$), so whichever divides $X^3$ has valuation divisible by $3$; if $X,Y$ are non-integral, then $2v_p(Y)=3v_p(X)<0$ gives $3\mid v_p(Y)$. At $p=2,3$, the formal-group subgroups $E'_k(\Q_p)$ ($k\ge 1$) have finite index in $E'(\Q_p)$ \cite[Ch.~VII]{Silverman2009}; pick $N_0\ge 1$ so that $Q=[N_0]P$ satisfies $v_2(Y(Q))<-3$ and $v_3(Y(Q))<-3$. Every nonzero multiple $[j]Q$ ($j\ge 1$) remains in these open formal subgroups, hence has denominator order at least $3$ at $p=2,3$ and unit numerator terms, and cannot be a branch point (since branch points are torsion while $Q$ has infinite order).
+
+Therefore, for every coprime $a,b\ge 1$, the sequence $t_j=\pi'([j]Q)$ ($j\ge 1$) yields genuine $3$-full additions $x_j=L_b(t_j)$, $y_j=L_a(t_j)$ with $h(t_j)\to\infty$ (by canonical height growth) and $(r,\rho)=(a^2/b^2, 1/(ab))$. To realize $\rho=0$ at any prescribed $r>0$, choose reduced positive rationals $a_m/b_m\to\sqrt{r}$ with $a_m b_m\to\infty$, and pick one sufficiently late index $j_m$ for each $(a_m,b_m)$ so that $|h(y)/h(x)-a_m^2/b_m^2|<1/m$ and $|w(S(x)\cap S(y))/\sqrt{h(x)h(y)}-1/(a_m b_m)|<1/m$. This completes the proof of Theorem~\ref{thm:A}. $\qed$
+
+% ==============================================================================
+\section{Simultaneous gluing on a single cubic twist}\label{sec:gluing}
+% ==============================================================================
+
+We now prove Theorem~\ref{thm:B}(i). For any rational $z\in\Q\setminus\{0,1\}$, define its \emph{cube class}
+\[
+  D(z) = \bigl[4z(z-1)\bigr] \in \Q^*/(\Q^*)^3.
+\]
+Since $4(1-z)((1-z)-1)=4z(z-1)$ and $4(1/z)(1/z-1)=-4z(z-1)/z^3 = 4z(z-1)\cdot(-1/z)^3$, the class $D(z)$ is invariant under the entire permutation group $S_3$. For a representative $D\in\Q^*$, the cubic twist
+\[
+  E_D : Y^2 = X^3 + D^2, \qquad \pi_D(X,Y) = \frac{Y+D}{2D},
+\]
+satisfies $X^3 = Y^2 - D^2 = 4D^2 \pi_D(\pi_D-1)$, so $z$ admits a rational lift to $E_D(\Q)$ if and only if $D$ represents $D(z)$, and that lift is unique. Scaling $(X,Y)\mapsto (D^{2/3}X, DY)$ over $\bar\Q$ shows that multiplication on $E_D$ descends to the exact same rational maps $L_n$: $\pi_D\circ[n] = L_n\circ\pi_D$.
+
+\begin{lemma}[Rational torsion of $E_D$]\label{lem:torsion}
+If $D\in(\Q^*)^3$, then $E_D(\Q)\cong\Z/6\Z$ is finite. For every $D\notin(\Q^*)^3$, the rational torsion subgroup of $E_D$ is precisely $T_D = \{O,(0,D),(0,-D)\}\cong\Z/3\Z$.
+\end{lemma}
+\begin{proof}
+If $D\in(\Q^*)^3$, $E_D\cong_\Q E_1: Y^2=X^3+1$, whose rational Mordell--Weil group is classically $E_1(\Q)=\{O,(-1,0),(0,\pm 1),(2,\pm 3)\}\cong\Z/6\Z$ (see \cite[Ch.~X]{Silverman2009}). Now suppose $D\notin(\Q^*)^3$. At every good prime $p>3$ with $p\equiv 2\pmod 3$, cubing is bijective on $\F_p$, so $\#E_D(\F_p)=p+1$. Since prime-to-$p$ torsion injects into $E_D(\F_p)$, Dirichlet's theorem on primes in arithmetic progressions (choosing $p\equiv 5\pmod{36}$ and $p\equiv 2\pmod{3\ell}$ for any prime $\ell>3$) forces $|E_D(\Q)_{\mathrm{tors}}|\mid 6$. A rational point of order $2$ requires $Y=0$, i.e., $X^3=-D^2$, whence $D=D^3/D^2=(-D/X)^3\in(\Q^*)^3$, excluded. Since $T_D=\{O,(0,\pm D)\}$ has order $3$, $E_D(\Q)_{\mathrm{tors}}=T_D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}\textup{(i)}]
+Let $K$ be a connected component of the overlap graph. Along every edge $\{i,j\}$ of $K$, Theorem~\ref{thm:A} gives $x_{i,m}=\sigma_{i,m}(L_b(t))$ and $x_{j,m}=\sigma_{j,m}(L_a(t))$ for a common rational $t$, so $D(x_{i,m})=D(t)=D(x_{j,m})$ eventually. By connectedness, all readings in $K$ share a single moving cube class $D_m\in\Q^*/(\Q^*)^3$ at step $m$, and $D_m$ cannot be the trivial class because $h(x_{i,m})\to\infty$ whereas $E_1(\Q)$ is finite (Lemma~\ref{lem:torsion}).
+
+On $E_{D_m}$, translation by the three $\mu_3$-fixed points $T_{D_m}=\{O,(0,\pm D_m)\}$ commutes with the quotient automorphism and descends to the cyclic permutations of $\{0,1,\infty\}$, while negation $[-1]$ descends to $z\mapsto 1-z$. Hence changing $x_{i,m}$ by an element of $S_3$ corresponds on rational lifts $P_{i,m}\in E_{D_m}(\Q)$ to replacing $P_{i,m}$ by $\pm P_{i,m}+Q$ ($Q\in T_{D_m}$).
+
+Choose a spanning tree of $K$. Along each tree edge $\{i,j\}$, Theorem~\ref{thm:A} gives $a_{ij} P_{i,m} \equiv \pm b_{ij} P_{j,m} \pmod{T_{D_m}}$ where $a_{ij}^2/b_{ij}^2 = \lim h(x_{j,m})/h(x_{i,m})$ is fixed. Choosing signs along the tree, clearing denominators, and dividing out the overall gcd (using that $E_{D_m}(\Q)/T_{D_m}$ is torsion-free by Lemma~\ref{lem:torsion}) yields fixed positive integers $(n_i)_{i\in K}$ with $\gcd(n_i:i\in K)=1$ such that $n_j P_{i,m} \equiv n_i P_{j,m} \pmod{T_{D_m}}$ for all $i,j\in K$ (replacing $P_{i,m}$ by $-P_{i,m}$ where needed). Pick integers $c_i$ with $\sum_{i\in K} c_i n_i = 1$ and set $P_m = \sum_{i\in K} c_i P_{i,m}\in E_{D_m}(\Q)$. Then for every $i\in K$,
+\[
+  P_{i,m} = \sum_{j\in K} c_j n_j P_{i,m} \equiv \sum_{j\in K} c_j n_i P_{j,m} = [n_i] P_m \pmod{T_{D_m}}.
+\]
+Putting $t_m = \pi_{D_m}(P_m)\in\Q$ gives $x_{i,m} = \sigma_{i,m}(L_{n_i}(t_m))$ for all $i\in K$ and all large $m$.
+
+For any nonempty subset $I\subseteq K$ with $g=\gcd(n_i:i\in I)$, a point $P\in E(\bar\Q)$ satisfies $[n_i]P\in T_0$ for all $i\in I$ iff $[g]P\in T_0$ (by B\'ezout). Thus $\bigcap_{i\in I} L_{n_i}^{-1}(\{0,1,\infty\}) = L_g^{-1}(\{0,1,\infty\})$. Comparing degrees in $L_g\circ\pi=\pi\circ[g]$, the $3g^2$ points of $[g]^{-1}(T_0)$ split into the $3$ fixed points $T_0$ (projecting to the $3$ simple marks on the $t$-line) and $g^2-1$ free $\mu_3$-orbits (projecting to $g^2-1$ geometric marks of local degree $3$). By Section~\ref{sec:two-reading}, the $3$ simple marks each contribute $T_m/3+o(T_m)$ and the $g^2-1$ triple marks each contribute $T_m+o(T_m)$, totaling
+\[
+  w\biggl(\bigcap_{i\in I} S(x_{i,m})\biggr) = \bigl(3\cdot\tfrac{1}{3} + (g^2-1)\bigr) T_m + o(T_m) = g^2 T_m + o(T_m).
+\]
+In particular every pair in $K$ has overlap $\gcd(n_i,n_j)^2 T_m + o(T_m) > 0$, so $K$ is complete. By definition of the overlap graph, pairs across distinct components have overlap $o(H_m)$.
+\end{proof}
+
+% ==============================================================================
+\section{Divisibility concentration and the sharp \texorpdfstring{$1/B_k$}{1/B\_k} minimizer}\label{sec:conc}
+% ==============================================================================
+
+We now prove the completely unconditional probabilistic theorem behind Theorem~\ref{thm:B}(ii).
+
+\begin{theorem}[Divisibility concentration for the zeta distribution]\label{thm:conc}
+Fix $s>1$, and let $Z$ be a positive integer random variable with $\Pr(Z=n)=n^{-s}/\zeta(s)$. Let $U=\bigcup_{a\in\mathcal A} a\Z_{\ge 1}$ be the union of multiples of a finite nonempty set $\mathcal A\subset\Z_{\ge 1}$. Then for any set $K\subset\Z_{\ge 1}$ of $k$ distinct positive integers,
+\[
+  \Pr(Z\in K \mid Z\in U) \;\le\; \frac{1}{\zeta(s)}\sum_{j=1}^k j^{-s}.
+\]
+Equality holds if and only if $U=m\Z_{\ge 1}$ for a single $m\ge 1$ and $K=\{m,2m,\dots,km\}$.
+\end{theorem}
+\begin{proof}
+By the Euler product, the prime exponents $(E_p)_{p\text{ prime}}$ of $Z$ are independent geometric random variables with $\Pr(E_p=j)=(1-q_p)q_p^j$ ($j\ge 0$), where $q_p=p^{-s}$. Let $p_1,\dots,p_r$ be the finitely many primes dividing elements of $\mathcal A$, exposed in this order. Conditioned on any realized prefix $(e_1,\dots,e_{i-1})$ of $(E_{p_1},\dots,E_{p_{i-1}})$ that has positive probability of extending to $U$, let $f(j)=\Pr(Z\in U \mid E_{p_1}=e_1,\dots,E_{p_{i-1}}=e_{i-1}, E_{p_i}=j)$ for $j\ge 0$, and put $f(-1)=0$. Since $U$ is closed under taking multiples, $f$ is nondecreasing, with $\E f(E_{p_i})>0$. The conditional law of $E_{p_i}$ given $Z\in U$ and the prefix is
+\[
+  \Pr(E_{p_i}=j \mid \text{prefix}, Z\in U)
+  = \frac{f(j)(1-q_{p_i})q_{p_i}^j}{\E f(E_{p_i})}
+  = \sum_{h=0}^j \frac{(f(h)-f(h-1))q_{p_i}^h}{\E f(E_{p_i})}\,(1-q_{p_i})q_{p_i}^{j-h}.
+\]
+Note that $\sum_{h=0}^\infty (f(h)-f(h-1))q_{p_i}^h = \sum_{j=0}^\infty f(j)(1-q_{p_i})q_{p_i}^j = \E f(E_{p_i})$ by summation by parts. Thus the conditional law of $E_{p_i}$ is a mixture of nonnegative integer shifts $h+\widetilde{E}_{p_i}$ of an independent original geometric $\widetilde{E}_{p_i}$, with shift weights proportional to $(f(h)-f(h-1))q_{p_i}^h$.
+
+Sample in advance an independent table $\mathbf H$ of shifts---one shift $h_i(e_1,\dots,e_{i-1})\ge 0$ for each $1\le i\le r$ and each attainable prefix---and define a map $\Phi_{\mathbf H}:\Z_{\ge 1}\to U$ taking an independent copy $\widetilde{Z}$ of $Z$ (with exponents $\widetilde{E}_p$) to the integer whose $p_i$-exponent is $e_i = \widetilde{E}_{p_i} + h_i(e_1,\dots,e_{i-1})$ for $1\le i\le r$, leaving all other prime exponents unchanged. By construction, $\Phi_{\mathbf H}(\widetilde{Z})$ has the exact conditional law of $Z$ given $Z\in U$. Crucially, for every fixed table $\mathbf H$, the map $\Phi_{\mathbf H}$ is \emph{injective}: given the output exponents $(e_1,\dots,e_r)$, one uniquely recovers $\widetilde{E}_{p_i} = e_i - h_i(e_1,\dots,e_{i-1})$ sequentially from $i=1$ to $r$. Therefore $|\Phi_{\mathbf H}^{-1}(K)|\le k$ for every $\mathbf H$, and since the weights $n^{-s}/\zeta(s)$ strictly decrease in $n$,
+\[
+  \Pr(Z\in K \mid Z\in U) = \E_{\mathbf H}\bigl[\Pr(\widetilde{Z}\in \Phi_{\mathbf H}^{-1}(K))\bigr]
+  \le \Pr(\widetilde{Z}\in\{1,\dots,k\}) = \frac{1}{\zeta(s)}\sum_{j=1}^k j^{-s}.
+\]
+
+For equality, almost every table $\mathbf H$ must satisfy $\Phi_{\mathbf H}^{-1}(K)=\{1,\dots,k\}$, i.e., $\Phi_{\mathbf H}(\{1,\dots,k\})=K$. Let $\mathcal A_{\min}$ be the set of minimal generators of $U$ under divisibility. If $|\mathcal A_{\min}|\ge 2$, choose a prime $p$ at which two minimal generators $a,a'\in\mathcal A_{\min}$ have distinct exponents $v_p(a)<v_p(a')$, and put $p_1=p$ first. Then the initial tilt $f_1(j)=\Pr(Z\in U\mid E_p=j)$ has at least two positive jumps, at $j=v_p(a)$ and at $j=v_p(a')$: fixing the remaining relevant prime exponents equal to those of $a'$ (resp.\ $a$) gives a positive-probability event in which membership in $U$ holds at $j=v_p(a')$ (resp.\ $v_p(a)$) and fails at any smaller exponent by minimality (and at $j=-1$ by $f_1(-1)=0$). Hence the first shift $h_1$ is non-degenerate. Yet the maximum $p$-exponent among $\Phi_{\mathbf H}(\{1,\dots,k\})$ equals $\lfloor\log_p k\rfloor + h_1$, which cannot be constant over almost all $\mathbf H$, contradicting $\Phi_{\mathbf H}(\{1,\dots,k\})=K$. Thus $\mathcal A_{\min}=\{m\}$, so $U=m\Z_{\ge 1}$ and $K=\{m,2m,\dots,km\}$.
+\end{proof}
+
+\begin{corollary}[Sharp Jordan-totient inequality]\label{cor:jordan}
+For any set $A\subset\Z_{\ge 1}$ of $k$ distinct positive integers, set $D(A)=\sum_{d\mid A} J_2(d)$. Then
+\[
+  \sum_{n\in A} n^2 \;\le\; B_k\, D(A),
+\]
+with equality if and only if $A=\{cM/1,cM/2,\dots,cM/k\}$ for some $c\ge 1$ and $M=\lcm(1,\dots,k)$.
+\end{corollary}
+\begin{proof}
+Set $N=\lcm(A)$, $m_n=N/n$ ($n\in A$), and $U=\bigcup_{n\in A} m_n\Z_{\ge 1}$. For $Z$ with $s=2$ in Theorem~\ref{thm:conc}, any subset $I\subseteq A$ has $\Pr(\forall n\in I,\, m_n\mid Z)=\lcm(m_n:n\in I)^{-2} = \gcd(n:n\in I)^2/N^2$. Using $\sum_{d\mid g} J_2(d)=g^2$ and inclusion-exclusion,
+\[
+  \Pr(Z\in U) = \frac{D(A)}{N^2},
+  \qquad
+  \Pr\bigl(Z\in\{m_n:n\in A\} \mid Z\in U\bigr) = \frac{\sum_{n\in A} m_n^{-2}}{\zeta(2)\, D(A)/N^2} = \frac{\sum_{n\in A} n^2}{\zeta(2)\, D(A)}.
+\]
+Theorem~\ref{thm:conc} gives $\sum_{n\in A} n^2 \le B_k D(A)$. Since $\gcd(m_n:n\in A)=1$, equality forces $\{m_n:n\in A\}=\{1,\dots,k\}$, i.e., $A=\{N/1,\dots,N/k\}$ where $M=\lcm(1,\dots,k)\mid N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}\textup{(ii)}]
+Pass to any subsequence along which $h(x_{i,m})/H_m$ and all pairwise overlaps $w(S(x_{i,m})\cap S(x_{j,m}))/H_m$ converge. Discard indices with limiting relative height $0$ (they contribute $o(H_m)$ to $H_m$ and nonnegative weight to $W_m$). On each remaining connected component $K$ of the overlap graph, Theorem~\ref{thm:B}(i) gives primitive labels $A_K=\{n_i:i\in K\}$ (all distinct, since equal labels would make two entries $S_3$-equivalent) and parameter height $T_{K,m}$, with component height sum $H_{K,m}=(\sum_{n\in A_K} n^2)T_{K,m}+o(H_m)$. By inclusion-exclusion and $\sum_{d\mid g} J_2(d)=g^2$, the exact-third-order union weight on $K$ is
+\[
+  W_{K,m} = T_{K,m} \sum_{d\mid A_K} J_2(d) + o(H_m) = D(A_K)\, T_{K,m} + o(H_m).
+\]
+Intersections across components cost $o(H_m)$, so $W_m = \sum_K D(A_K) T_{K,m} + o(H_m)$. By Corollary~\ref{cor:jordan},
+\[
+  H_m = \sum_K \biggl(\sum_{n\in A_K} n^2\biggr) T_{K,m} + o(H_m)
+  \le \sum_K B_{|K|} D(A_K) T_{K,m} + o(H_m)
+  \le B_k\, W_m + o(H_m),
+\]
+proving $W_m \ge (B_k^{-1}-o(1))H_m$ (and $B_k<\zeta(2)=\pi^2/6$ gives $6/\pi^2$).
+
+If $W_m/H_m\to B_k^{-1}$, then along every convergent subsequence: no index can have limiting height $0$ (otherwise $\sum |K|<k$ and $B_{\sum |K|} < B_k$); there must be a single component of size $k$ (since $B_{|K|}<B_k$ whenever $|K|<k$); and Corollary~\ref{cor:jordan} uniquely forces the primitive label set $A_K=\{M/1,\dots,M/k\}$ with $M=\lcm(1,\dots,k)$. Since this holds for every subsequence, the exact presentation holds for all sufficiently large $m$. Sharpness for genuine $3$-full triples follows immediately from the twist construction $t_j=\pi'([j]Q)$ of Section~\ref{sec:two-reading} with labels $M/1,\dots,M/k$.
+\end{proof}
+
+% ==============================================================================
+\section{Uniform prime distribution on a moving elliptic line}\label{sec:uniform}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:C} and classifies populations approaching the limiting constant $6/\pi^2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+For the single fixed degree-$4$ morphism $L_2:\PP^1\to\PP^1$, we have $h(L_2(z))=4h(z)+O(1)$ with an absolute error. Telescoping gives existence of $T(z)=\lim_{j\to\infty} 4^{-j} h(L_{2^j}(z))$ with $|T(z)-h(z)|=O(1)$ uniformly in $z\in\Q$. Since $L_n\circ L_{2^j}=L_{2^j}\circ L_n$ and $h(L_n(z))=n^2 h(z)+O_n(1)$, passing to the limit as $j\to\infty$ gives $T(L_n(t))=n^2 T(t)$, and hence
+\begin{equation}\label{eq:unif-height}
+  h(x_n) = n^2 T + O(1)
+\end{equation}
+with a \emph{single} absolute error constant independent of $n$ and $t$! By Northcott's theorem (finiteness of rationals of bounded height), $T(t)=0$ iff $t$ is preperiodic for $L_2$, and there is an absolute constant $T_0>0$ such that $T(t)\ge T_0$ for all non-preperiodic $t\in\Q$. Thus $h(x_n)\ge n^2 T_0 - O(1)$ and $|A|=O(H^{1/3}+1)$.
+
+Lift $t$ over $\bar\Q$ to $P\in E(\bar\Q)$ with $\pi(P)=t$ on $E:Y^2=X^3+1$. At every prime $p>3$, $E$ has good reduction, and $L_j(t)$ hits $\{0,1,\infty\}$ modulo $p$ iff the reduction $\overline{[j]P}$ lies in $\overline{T_0}$, i.e., iff the order $d$ of $\bar P$ in $E(\overline{\F_p})/\overline{T_0}$ divides $j$. Hence, letting $S_j$ be the log-weight of primes $p>3$ in $S(x_j)$, we have the exact identity
+\[
+  S_j = \sum_{d\mid j} M_d.
+\]
+Moreover, if $d\mid n$ and $p>3$ satisfies $p\nmid (n/d)$, translating $[d]P$ by its reducing branch point in $T_0$ into the formal group of $E$ at $p$ shows that multiplication by $n/d$ preserves the formal-group valuation (its linear term $n/d$ is a $p$-adic unit). Since $\pi$ is a local cube times a $p$-adic unit at every point of $T_0$ (via $(Y-1)(Y+1)=X^3$ at $(0,\pm 1)$ and $2v_p(Y)=3v_p(X)$ at $O$), the target order at $p$ is unchanged between $x_d$ and $x_n$. Allowing primes dividing $n/d$ and $p\in\{2,3\}$, this gives the monotonicity bound for shallow weights $u_j=U(x_j)$:
+\begin{equation}\label{eq:shallow-mono}
+  u_{n/k} \le u_n + \log k + \log 6 \qquad (k\mid n).
+\end{equation}
+
+Fix $0<\varepsilon<1$. By Lemma~\ref{lem:abc} and the product bound $3S_j - 2u_j \le 3h(x_j)+O(1)$, together with $S_j\le 3h(x_j)+O(1)$, we have
+\[
+  -\varepsilon h(x_j) - C_\varepsilon \;\le\; S_j - h(x_j) \;\le\; \frac{2}{3} u_j + O(1).
+\]
+Put $E_j = S_j - j^2 T$. Using \eqref{eq:unif-height}, \eqref{eq:shallow-mono}, and $T\ge T_0$, for every $n\in A$ and $k\mid n$ we obtain
+\[
+  |E_{n/k}| \;\le\; C\min\biggl\{u_n,\, \frac{n^2 T}{k^2}\biggr\} + C\varepsilon \frac{n^2 T}{k^2} + C_\varepsilon + C\log(2k),
+\]
+where $C>0$ is absolute and $C_\varepsilon$ depends only on $\varepsilon$.
+
+By M\"obius inversion, $M_d - T J_2(d) = \sum_{k\mid d} \mu(k) E_{d/k}$. For each $n\in A$, sum $|M_d - T J_2(d)|$ over all $d\mid n$ by writing $l=n/d$ and setting $A_n = n^2 T$:
+\[
+  \sum_{d\mid n} |M_d - T J_2(d)| \;\le\; \sum_{l\mid n}\sum_{k\mid (n/l)} |E_{n/(lk)}|.
+\]
+Estimate the four terms on the right:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=2pt]
+  \item For the shallow term, if $u_n=0$ it vanishes; if $u_n>0$, splitting the sum over $k\ge 1$ at $\sqrt{A_n/u_n}/l$ bounds it by $O(\min\{A_n/l^2,\,\sqrt{A_n u_n}/l\})$, and summing over $l\ge 1$ (splitting at $\sqrt{A_n/u_n}$) gives
+  \[
+    \sum_{l,k\ge 1} \min\biggl\{u_n,\, \frac{A_n}{(lk)^2}\biggr\} \ll A_n F(u_n/A_n).
+  \]
+  \item The $\varepsilon$-term sums to $C\varepsilon A_n \zeta(2)^2 = O(\varepsilon A_n)$.
+  \item The remaining two terms sum over pairs $(l,k)$ with $lk\mid n$ to at most $O_\varepsilon(n\log^2(2n))$ (bounding the number of ordered factorizations of divisors of $n$ by $\sum_{m\le n} \tau(m) = O(n\log(2n))$).
+\end{enumerate}
+
+Now sum over all $n\in A$ (overcounting common divisors). We have $\sum_{n\in A} A_n = H + O(|A|) = H + O(H^{1/3}+1)$. For the shallow sum, write $z_n = \min(1, \sqrt{u_n/A_n})$ and note that $\sum_n A_n z_n \le \sqrt{(\sum A_n) U}$ by Cauchy--Schwarz. On $[0,1]$, the function $\psi(z) = z(1+2\log(1/z))$ is concave and increasing on $[0,e^{-1/2}]$, so by Jensen's inequality (with weights $A_n/\sum A_m$) for small $U/H$, plus the tail bound $O(\sum_{u_n>A_n} \sqrt{A_n u_n}) = O(\sqrt{HU})$ (and Cauchy--Schwarz when $U/H$ is bounded away from $0$), we obtain
+\[
+  \sum_{n\in A} A_n F(u_n/A_n) \ll H F(U/H).
+\]
+For the $O_\varepsilon(n\log^2(2n))$ error, since $n\log^2(2n)=o(n^2)$ and each $n\in A$ is distinct while $T\ge T_0$, we have $\sum_{n\in A} n\log^2(2n) = o(\sum_{n\in A} n^2 T) = o(H)$ uniformly as $H\to\infty$. Letting $\varepsilon\to 0$ yields
+\[
+  \sum_{d\mid A} |M_d - T J_2(d)| \le C H F(U/H) + o(H).
+\]
+Summing $M_d$ over $d\mid A$ and applying Corollary~\ref{cor:jordan} yields the union bound for all primes $p>3$. Finally, restricting to primes of exact order $3$ removes primes of total weight at most $O(U)+o(H)$ (by effective $abc$ summed over $n\in A$, since $|A|=o(H)$), which is absorbed into $O(H F(U/H))+o(H)$.
+\end{proof}
+
+\begin{proposition}[Characterization of populations attaining $6/\pi^2$]\label{prop:worst-pop}
+Under Theorem~\ref{thm:C} with $U=o(H)$, let $D$ be the divisor closure of $A$, and draw $n\in A$ with probability proportional to $n^2$. Then $W/H \to 6/\pi^2 = 1/\zeta(2)$ if and only if:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item for every fixed prime $p$, $\Pr(p\mid n)\to 1$; and
+  \item $\sum_{d\in D\setminus A} d^2 = o\bigl(\sum_{n\in A} n^2\bigr)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:C},
+\[
+  \frac{W}{H} - \frac{1}{\zeta(2)} = \frac{\sum_{n\in A}\bigl(J_2(n) - n^2/\zeta(2)\bigr) + \sum_{d\in D\setminus A} J_2(d)}{\sum_{n\in A} n^2} + o(1).
+\]
+Both sums in the numerator are nonnegative, and $d^2/\zeta(2)\le J_2(d)\le d^2$. Thus the second ratio vanishes iff~(ii) holds. In the first ratio, $J_2(n)/n^2 - 1/\zeta(2) = \prod_{p\mid n}(1-p^{-2}) - \prod_p(1-p^{-2})\ge 0$; missing any fixed prime $p$ leaves a positive excess bounded below by $(p^2-1)^{-1}\zeta(2)^{-1}$, while controlling every prime up to $P$ bounds the excess by $O(1/P)$ via convergence of the Euler product.
+\end{proof}
+
+% ==============================================================================
+\section{Critical multiplicity triples and positive-tolerance stability}\label{sec:critical}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:D} via the simultaneous geometric classification of critical triples.
+
+\subsection{Simultaneous geometry of critical triples}
+
+Take a fixed finite list of escaping critical additions $(x_{i,m})_{i=1}^k$, each with a prescribed critical triple of minimum orders $(m_{i,0},m_{i,1},m_{i,\infty})\in\{(3,3,3),(3,2,6),(4,2,4)\}$ (up to slot permutation) and $U_i=o(h_i)$, comparable heights $h_i\asymp H\to\infty$, and convergent normalized heights and pairwise overlaps. Associate to each index $i$ its curve $E_i$, quotient map $\pi_i:E_i\to\PP^1$, and quotient degree $l_i\in\{3,6,4\}$ from Table~\ref{tab:critical} (quotients by $\mu_{l_i}$ acting via $(X,Y)\mapsto(\zeta_3 X,Y)$ for $l=3$, additionally $(X,Y)\mapsto(X,-Y)$ for $l=6$, and $(X,Y)\mapsto(-X,iY)$ for $l=4$).
+
+Consider a connected component $K$ of the overlap graph. Form a geometric model as follows:
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+  \item Choose an elliptic subgroup $B\subset\prod_{i\in K} E_i$ (over $\bar\Q$) with all projections $q_i:B\to E_i$ nonconstant, and a torsion translate $Z=U+B$ whose image under $\prod \pi_i$ descends to $\Q$ and whose smooth normalization $C/\Q$ has $C(\Q)$ infinite.
+  \item Let $e$ be the order of the stabilizer of $Z$ in $\prod_{i\in K}\mu_{l_i}$, and set $A_i=\{P\in B : \pi_i(q_i(P)+U_i)\in\{0,1,\infty\}\}$, requiring the intersection graph of $(A_i)_{i\in K}$ to be connected.
+\end{itemize}
+
+\begin{theorem}[Simultaneous geometry of critical triples]\label{thm:crit-geom}
+Assume \cite[Theorem~A]{OpenAIVojta2026}. In units of a degree-$1$ normalized height $T$ on $C$, every connected component $K$ of critical additions arises from some choice $(B,Z)$ above and satisfies, for every nonempty $J\subseteq K$,
+\[
+  \frac{h_i}{T} \longrightarrow \frac{l_i \deg(q_i)}{e},
+  \qquad
+  \frac{w\bigl(\bigcap_{i\in J} S_i\bigr)}{T} \longrightarrow \frac{\bigl|\bigcap_{i\in J} A_i\bigr|}{e}.
+\]
+Conversely, every choice $(B,Z)$ above is realized by an escaping rational sequence whose exceptional primes are confined to a fixed finite set.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.} By Lemma~\ref{lem:joint}, each edge of $K$ traps late pairs on finitely many curves. Taking fibre products along a spanning tree and passing to a recurring geometrically irreducible component yields a smooth normalization $C/\Q$ of genus $g\in\{0,1\}$ with $C(\Q)$ infinite and nonconstant maps $f_i:C\to\PP^1$ of degrees $d_i$. At each geometric mark $P\in D_i=f_i^{-1}(\{0,1,\infty\})_{\mathrm{red}}$ lying over a slot of required order $m_P$, let $a_P=e_P(f_i)$. The same chain as \eqref{eq:ram-chain},
+\begin{equation}\label{eq:crit-chain}
+  d_i \;\le\; 2g - 2 + \deg D_i \;\le\; \sum_{P\in D_i} \frac{1}{\lceil m_P/a_P\rceil} + o(1) \;\le\; \sum_{P\in D_i} \frac{a_P}{m_P} \;=\; d_i,
+\end{equation}
+forces $f_i$ to be unramified off $D_i$, $a_P\mid m_P$ for every $P\in D_i$, and each closed point $Q\in D_i$ of degree $l_Q$ to contribute $(l_Q/s_i(Q)+o(1))T$ (equivalently $(1/s_i(P)+o(1))T$ per geometric point $P\in D_i$ over Galois-invariant sets), where $s_i(P)=m_P/a_P$ on $D_i$ and $s_i(P)=1$ off $D_i$. Note that $\sum_P (1-1/s_i(P)) = \deg D_i - d_i = 2-2g$. On the reduced union $D=(\bigcup_i D_i)_{\mathrm{red}}$, Lemma~\ref{lem:curve}(ii) gives
+\[
+  2g - 2 + \deg D \;\le\; \deg D - \sum_{P\in D} \max_{i\in K}\bigl(1 - 1/s_i(P)\bigr) + o(1),
+\]
+forcing $\sum_P \max_i(1-1/s_i(P))\le 2-2g$, so \emph{all index functions $s_i$ coincide} with a single function $s:C(\bar\Q)\to\Z_{\ge 1}$ satisfying $\sum_P (1-1/s(P))=2-2g$.
+
+Over $\bar\Q$, pull back the cyclic covers $\pi_i:E_i\to\PP^1$ along $f_i$ simultaneously and take a connected normalized component $Z\to C$. Because pulling back a tame cyclic ramification of index $m_P$ by local degree $a_P\mid m_P$ produces local ramification index $s(P)=m_P/a_P$ (and in characteristic zero there is a unique formal extension of a given ramification index), the compositum $Z\to C$ has local ramification index $s(P)$ at every $P$ and is unramified elsewhere. By Riemann--Hurwitz,
+\[
+  2g(Z) - 2 = (\deg(Z/C))\biggl(2g - 2 + \sum_P \bigl(1 - 1/s(P)\bigr)\biggr) = 0,
+\]
+so $g(Z)=1$. Choosing an origin on $Z$ lying over a mark of one coordinate, each morphism $Z\to E_i$ is an isogeny plus a translation; propagating through common marks along a spanning tree (using that branch points of $\pi_i$ are torsion and preimages of torsion under isogenies are torsion) makes every translation torsion, yielding $Z=U+B\subset\prod E_i$. Distinct $\prod\mu_{l_i}$-translates of $Z$ meet $Z$ finitely, so the stabilizer of $Z$ acts freely away from finitely many points, giving $\deg(Z/C)=e$, $d_i=\deg(f_i)=l_i\deg(q_i)/e$, and $e/s(P)$ points of $Z$ above each $P\in C$. Summing $1/s(P)$ over $\bigcap_{i\in J} D_i$ yields $|\bigcap_{i\in J} A_i|/e$.
+
+\emph{Sufficiency.} Given $(B,Z)$, $C$ is the quotient of $Z$ by its stabilizer of order $e$, whose point stabilizers inject into each $\mu_{l_i}$ (since $q_i$ is \'etale), so $f_i$ has local degrees $m_P/s(P)$ over marks and is unramified elsewhere. If $g(C)=1$, then $s\equiv 1$, so every contact is already a multiple of $m_P$ away from finitely many bad primes, and any escaping sequence in $C(\Q)$ suffices. If $g(C)=0$, then $C\cong\PP^1_\Q$ and the nontrivial values of $s$ satisfy $\sum(1-1/s(P))=2$, leaving only $(2,2,2,2)$, $(3,3,3)$, $(2,4,4)$, or $(2,3,6)$. Put $l=\lcm\{s(P)\}$ and choose any unmarked rational point $R\in\PP^1(\Q)$. The degree-$0$ $\Q$-divisor $D_0=\sum_{s(P)>1} l(1-1/s(P))[P]-2l[R]$ is principal, $D_0=\divr(F)$ for $F\in\Q(t)^*$. The cover $v^l=F(t)$ is geometrically connected (some exponent is coprime to $l$) and has genus $1$. For any unmarked $t_0\in\Q\setminus\{R\}$, the twist $v^l=F(t)/F(t_0)$ carries the rational point $P_0=(t_0,1)$. On its Jacobian, the rational degree-$0$ class $l[P_0]-[\text{fibre over }R]$ can be torsion for only finitely many $t_0\in\Q$ (identifying all twists geometrically over $\bar\Q$ with $v^l=F$ gives points of degree at most $l$ over $\Q$ whose canonical height is bounded by a fixed constant, hence finite by Northcott). Pick any remaining $t_0$; its twist has infinitely many rational points, whose projections $t\in\PP^1(\Q)$ satisfy $s(P)\mid v_p(\text{contact at }P)$ outside finitely many bad primes (since $\gcd(l, l(1-1/s(P)))=l/s(P)$), realizing all minimum orders and the claimed intersection weights.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(i)}]
+The curves $Y^2=X^3+1$ ($j=0$) and $Y^2=X^3-X$ ($j=1728$) have endomorphism algebras $\Q(\sqrt{-3})$ and $\Q(i)$ respectively \cite[Ch.~III]{Silverman2009}, so they are non-isogenous over $\bar\Q$; hence no elliptic subgroup $B\subset E_1\times E_2$ with nonconstant projections exists between $(244)$ and $(333)$ or $(236)$.
+
+For two coordinates on the same curve $E$, let $\alpha=q_2 q_1^{-1}\in\mathrm{End}(E)\otimes\Q$. By Theorem~\ref{thm:crit-geom}, $r=(l_2/l_1)\Norm(\alpha)$. Since the image in $\PP^1\times\PP^1$ descends to $\Q$, complex conjugation sends $Z$ to a $(\mu_{l_1}\times\mu_{l_2})$-translate of $Z$, forcing $\bar\alpha/\alpha\in\mu_{\lcm(l_1,l_2)}$.
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+  \item For $(333,333)$, $\bar\alpha/\alpha\in\mu_3$: since ratios $\bar\zeta/\zeta$ for $\zeta\in\mu_6$ already exhaust $\mu_3$, $\alpha\in\Q^*\cdot\mu_6$ has $\Norm(\alpha)=q^2$.
+  \item For $(236,236)$ or $(333,236)$, $\bar\alpha/\alpha\in\mu_6$: the extra coset over $\mu_3$ is generated by $\sqrt{-3}$ (with $\overline{\sqrt{-3}}/\sqrt{-3}=-1\in\mu_6$ and $\Norm(\sqrt{-3})=3$), giving $\Norm(\alpha)\in\{q^2,3q^2\}$ and multiplying by $l_2/l_1=1$ or $2$ yields $\{q^2,3q^2\}$ and $\{2q^2,6q^2\}$.
+  \item For $(244,244)$, $\bar\alpha/\alpha\in\mu_4$: the extra coset over $\mu_2$ is generated by $1+i$ (with $(1-i)/(1+i)=-i\in\mu_4$ and $\Norm(1+i)=2$), giving $r\in\{q^2,2q^2\}$.
+\end{itemize}
+Conversely, for every listed ratio, take $Z=B=\text{image of }([N],N\alpha)$ (with $N\in\Z_{\ge 1}$ clearing denominators and $U=0$). Every Galois automorphism acts on the CM field by identity or conjugation, so the projected image descends to $\Q$, carries the rational origin branch, has genus $0$ (preserved by common rotations of order $\ge 3$), and has positive overlap at the marked origin. Theorem~\ref{thm:crit-geom} supplies the required realizations.
+\end{proof}
+
+\subsection{Positive shallow-prime tolerance}\label{sec:stab}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(ii)}]
+Suppose $I=w(S(x_1)\cap S(x_2))\ge\tau H$ and $U_1+U_2\le\delta H$ where $H=h_1+h_2$ and $0<\delta\le\tau/4$. Since $w(S(x_i))\le h_i+U_i+O(1)$,
+\[
+  w(S(x_1)\cup S(x_2)) \le (1 + \delta - \tau) H + O(1) \le \bigl(1 - \tfrac{3}{4}\tau\bigr) H + O(1).
+\]
+Apply Lemma~\ref{lem:joint} with $s=2$ and $\eta=\tau/4$ to obtain a computable proper closed subset $Z\subsetneq\PP^1\times\PP^1$. Let $D\ge 1$ bound $d_1+d_2$ over all geometrically irreducible curve components of $Z$ with both projections nonconstant, and set
+\[
+  \delta(\tau) = \min\biggl(\frac{\tau}{4},\; \frac{1}{240 D}\biggr).
+\]
+Suppose toward a contradiction that infinitely many pairs with $H\to\infty$ violate the conclusion. Pass to a recurring curve component of $Z$ with smooth normalization $C/\Q$, genus $g\in\{0,1\}$, and nonconstant projections $f_1,f_2$ of degrees $d_1+d_2\le D$. With degree-$1$ normalized height $T$, we have $H/T\to d_1+d_2\le D$, so $(U_1+U_2)/T\le \delta D + o(1) \le 1/240 + o(1)$. Moreover $D_1\cap D_2\ne\varnothing$ since $I\to\infty$.
+
+For each $i\in\{1,2\}$, write $a_P=e_P(f_i)$ over a slot of required order $m_P\in\{2,3,4,6\}$, and put $b_P=\lceil m_P/a_P\rceil$. Ignoring primes counted in $U_i$, Lemma~\ref{lem:curve}(ii) and Riemann--Hurwitz give
+\[
+  d_i \;\le\; 2g - 2 + \deg D_i \;\le\; \sum_{P\in D_i} \frac{1}{b_P} + \frac{U_i}{T} + o(1)
+  \;\le\; \sum_{P\in D_i} \frac{a_P}{m_P} + \frac{1}{240} + o(1)
+  \;=\; d_i + \frac{1}{240} + o(1).
+\]
+Now exploit discreteness: $(2g-2+\deg D_i)-d_i$ is a nonnegative integer, and every difference $a_P/m_P - 1/b_P$ is a nonnegative integer multiple of $1/12$ (since $m_P,b_P\in\{1,2,3,4,6\}$ and $\lcm(1,2,3,4,6)=12$). Since their sum is at most $1/240<1/12$, \emph{both differences vanish identically}: $f_i$ is unramified off $D_i$, and $a_P\mid m_P$ for every $P\in D_i$.
+
+Setting $s_i(P)=b_P$ on $D_i$ and $1$ elsewhere, the excess $\sum_{P\in D_1\cup D_2} \max(1-1/s_1(P),1-1/s_2(P)) - (2-2g)$ is again a nonnegative integer multiple of $1/12$, bounded above by $(U_1+U_2)/T + o(1) \le 1/240 + o(1)$. Hence it also vanishes, forcing $s_1\equiv s_2$. The exact geometric proof of Theorem~\ref{thm:crit-geom} (and in the $(3,3,3)$ case, the birational parametrization of Section~\ref{sec:two-reading}) now applies unchanged, contradicting the existence of infinitely many violating pairs.
+\end{proof}
+
+\begin{corollary}[Uniform elliptic recovery on arbitrary-size threshold graphs]\label{cor:unif-comp}
+In the $(3,3,3)$ case, fix rational $\tau\in(0,\tfrac12)$ and $\delta=\delta(\tau)$ from Theorem~\ref{thm:D}\textup{(ii)}. Given any arbitrarily large finite list of pairwise $S_3$-inequivalent rational additions $x_i$ above the height threshold of Theorem~\ref{thm:D}\textup{(ii)} with $U(x_i)\le\delta h(x_i)$, draw an edge between $x_i$ and $x_j$ whenever $w(S(x_i)\cap S(x_j))\ge\tau(h(x_i)+h(x_j))$. Then every connected component---regardless of size or diameter---admits a single rational parameter $t\in\Q$ and distinct primitive positive integer labels $n_i$ such that $x_i=\sigma_i(L_{n_i}(t))$ ($\sigma_i\in S_3$) for all $i$ in the component.
+\end{corollary}
+\begin{proof}
+Along every edge $\{i,j\}$, Theorem~\ref{thm:D}(ii) directly gives $x_i=\sigma_i(L_b(t_{ij}))$, $x_j=\sigma_j(L_a(t_{ij}))$ for rational $t_{ij}$ and coprime $(a,b)$ from the fixed finite list (so $D(x_i)=D(x_j)$). Propagating along any spanning tree of a component places every lift on one twist $E_D$ with $D\notin(\Q^*)^3$ (above the height threshold of $E_1(\Q)$), and applying the exact pointwise B\'ezout combination of Section~\ref{sec:gluing} produces $t\in\Q$ and primitive distinct labels $n_i$ with no limiting argument required.
+\end{proof}
+
+% ==============================================================================
+\begin{thebibliography}{9}
+\footnotesize\raggedright
+
+\bibitem{HindrySilverman2000}
+M.~Hindry and J.~H.~Silverman,
+\emph{Diophantine Geometry: An Introduction},
+Graduate Texts in Mathematics \textbf{201}, Springer-Verlag, New York, 2000.
+
+\bibitem{OpenAIBeal2026}
+OpenAI,
+\emph{Beal's conjecture and primes of order three},
+December~14, 2026,
+\url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}.
+
+\bibitem{OpenAIVojta2026}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+Theorem~A, December~11, 2026,
+\url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}.
+
+\bibitem{Silverman2009}
+J.~H.~Silverman,
+\emph{The Arithmetic of Elliptic Curves},
+2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, Dordrecht, 2009.
+
+\bibitem{Vojta1987}
+P.~Vojta,
+\emph{Diophantine Approximations and Value Distribution Theory},
+Lecture Notes in Mathematics \textbf{1239}, Springer-Verlag, Berlin, 1987.
+
+\bibitem{Vojta1998}
+P.~Vojta,
+\emph{A more general $abc$ conjecture},
+International Mathematics Research Notices \textbf{1998} (1998), no.~21, 1103--1116.
+
+\end{thebibliography}
+
+\end{document}
