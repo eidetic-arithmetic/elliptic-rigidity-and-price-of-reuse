@@ -2,7 +2,7 @@
 
 Numbers refer to the compiled paper `Elliptic-Rigidity-and-The-Price-of-Reuse.pdf`.
 
-- **[L]** Checked in Lean 4.36.0 (none yet; formalization is tracked in `BACKLOG.md`).
+- **[L]** Checked in Lean 4.36.0; where paired with [W], only the stated part is checked.
 - **[C]** Cited external result (OpenAI, *Vojta's conjecture and strong Bombieri–Lang*, December 11, 2026, Theorem A; and classical elliptic-curve / Diophantine-geometry theorems from [Silverman2009], [HindrySilverman2000]).
 - **[W]** Written in the paper only.
 
@@ -17,8 +17,8 @@ Numbers refer to the compiled paper `Elliptic-Rigidity-and-The-Price-of-Reuse.pd
 | Theorem A (Two-reading elliptic rigidity and $3$-full realizations) | [W] | Conditional on Theorem 2.1; uses cubic differential $\Omega = (\mathrm{d}z)^3/(z^2(z-1)^2)$ and explicit realization on $E' : Y^2 = X^3 + 9$. |
 | Lemma 4.1 (Rational torsion of $E_D$) | [W] | Unconditional; Dirichlet's theorem and Nagell–Lutz / Mordell–Weil of $E_1$ ([Silverman2009]). |
 | Theorem B(i) (Simultaneous gluing on one cubic twist) | [W] | Conditional on Theorem 2.1; spanning-tree gluing via Lemma 4.1 and Bézout. |
-| Theorem 5.1 (Divisibility concentration for the zeta distribution) | [W] | Completely unconditional; sequential geometric shift-coupling $\Phi_{\mathbf{H}}$. |
-| Corollary 5.2 (Dual Jordan inequality and unique $1/B_k$ minimizer) | [W] | Completely unconditional; Möbius inversion and Theorem 5.1. |
+| Theorem 5.1 (Divisibility concentration for the zeta distribution) | [L] / [W] | The finite-divisor inequality and equality case are checked. Identification of finite density with the zeta probability law remains on paper. |
+| Corollary 5.2 (Dual Jordan inequality and unique $1/B_k$ minimizer) | [L] / [W] | The inequality and primitive equality case are checked; the extension to scaled equality cases remains on paper. |
 | Theorem B(ii) (Sharp $1/B_k$ union price and unique minimizer) | [W] | Conditional on Theorem 2.1; combines Theorem B(i) and Corollary 5.2. |
 | Theorem C (Uniform prime distribution on a moving elliptic line) | [W] | Conditional on Theorem 2.1; formal-group monotonicity, Möbius inversion, and Jensen's inequality. |
 | Proposition 6.1 (Characterization of $6/\pi^2$-extremal populations) | [W] | Conditional on Theorem 2.1; deduced from Theorem C. |

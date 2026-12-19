@@ -18,7 +18,7 @@ For a normalized rational addition $x = A/C \in \mathbb{Q} \setminus \{0, 1\}$ i
 
 ## Formalization status
 
-All results are currently proved on paper only. A Lean 4.36.0 formalization is forthcoming. See [PROOF-AUDIT.md](papers/elliptic-rigidity-and-price-of-reuse/PROOF-AUDIT.md) for the claim-by-claim status and hypotheses.
+The [Lean 4.36.0 / Mathlib v4.36.0 package](Lean/) formalizes the finite-divisor concentration inequality and equality case behind Theorem 5.1, and the dual Jordan inequality and primitive equality case in Corollary 5.2. It does not formalize the passage to the zeta probability law, the scaled equality case, or the conditional Diophantine results. Run `cd Lean && lake exe cache get && lake build && lake env lean Audit.lean` from a clean clone. See [PROOF-AUDIT.md](papers/elliptic-rigidity-and-price-of-reuse/PROOF-AUDIT.md) for the claim-by-claim status and hypotheses.
 
 | Paper result | Hypotheses | Status |
 | --- | --- | --- |
@@ -41,6 +41,6 @@ pdflatex -interaction=nonstopmode -halt-on-error Elliptic-Rigidity-and-The-Price
 
 ## License
 
-Code and any future Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.

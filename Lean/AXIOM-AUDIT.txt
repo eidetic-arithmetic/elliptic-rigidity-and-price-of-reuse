@@ -1,0 +1,9 @@
+'PrimeReuseAndUniversalProbes.sum_divisors_J2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReuseAndUniversalProbes.divisibility_concentration_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReuseAndUniversalProbes.divisibility_concentration_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrimeReuseAndUniversalProbes.sharp_Bk_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReuseAndUniversalProbes.sharp_Bk_equality_iff_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

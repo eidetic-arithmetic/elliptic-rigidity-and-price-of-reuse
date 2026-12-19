@@ -2,7 +2,13 @@
 fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
 1d1a2d6d188b9e494ca2e5110c2337a3a64ce0cc7f158f0c5fdf233bc651390e  ./CITATION.cff
 bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
-bb767442beeaf9ab692b15dc4d34d9501282ff1cc8d537995c3d25156c1f846c  ./README.md
+4a290c7cc6f56959fcf8357824eb069a9353c0421dfc753c9b1bed69bdd8952f  ./Lean/AXIOM-AUDIT.txt
+55e883a40dc497de0f35caf59fe8ea0d46b9f986b6dfa9d4b22659a283fba3a9  ./Lean/Audit.lean
+ae863d72871f33a4feac6fcbcb76ed7687a3e2aef58fd430dc9e37c806c7584b  ./Lean/DivisibilityConcentration.lean
+13c0e2359bb5633bdbf21381a03f5ee6e18bac6557000b0657661fba49b55e04  ./Lean/lake-manifest.json
+c07632a3564c8d43dc325b18b3e06b0d18cff5defb793e0e1f77c49a27a00741  ./Lean/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
+c2ab5cca4b614aafff34550e71939e338a4a833e2884dd6bd43ac9768ffd8f07  ./README.md
 b37fba2971a22e31cbc8c515ca43b41405d4728c076fbd2789e20bce189edeed  ./papers/elliptic-rigidity-and-price-of-reuse/Elliptic-Rigidity-and-The-Price-of-Reuse.pdf
 8985186341448ddd6b832a1a0db11f1fc506aa0230206658fa799f883ca2e302  ./papers/elliptic-rigidity-and-price-of-reuse/Elliptic-Rigidity-and-The-Price-of-Reuse.tex
-7f46caf3346e5503893eda7338bfd3e69e85831eb7d2222eb3928dfb5b7d0048  ./papers/elliptic-rigidity-and-price-of-reuse/PROOF-AUDIT.md
+6fa560e2200666e09acb46d9fdf9a1decd05ec18c0e36058ea9ecf3d4f13fee6  ./papers/elliptic-rigidity-and-price-of-reuse/PROOF-AUDIT.md
