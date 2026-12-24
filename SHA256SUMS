@@ -8,7 +8,7 @@ ae863d72871f33a4feac6fcbcb76ed7687a3e2aef58fd430dc9e37c806c7584b  ./Lean/Divisib
 13c0e2359bb5633bdbf21381a03f5ee6e18bac6557000b0657661fba49b55e04  ./Lean/lake-manifest.json
 c07632a3564c8d43dc325b18b3e06b0d18cff5defb793e0e1f77c49a27a00741  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-c2ab5cca4b614aafff34550e71939e338a4a833e2884dd6bd43ac9768ffd8f07  ./README.md
+ce3c1c10914b59cc393b22f6a7e3ef2e34ae6c41c4534435a4aa905da975f663  ./README.md
 b37fba2971a22e31cbc8c515ca43b41405d4728c076fbd2789e20bce189edeed  ./papers/elliptic-rigidity-and-price-of-reuse/Elliptic-Rigidity-and-The-Price-of-Reuse.pdf
 8985186341448ddd6b832a1a0db11f1fc506aa0230206658fa799f883ca2e302  ./papers/elliptic-rigidity-and-price-of-reuse/Elliptic-Rigidity-and-The-Price-of-Reuse.tex
 6fa560e2200666e09acb46d9fdf9a1decd05ec18c0e36058ea9ecf3d4f13fee6  ./papers/elliptic-rigidity-and-price-of-reuse/PROOF-AUDIT.md

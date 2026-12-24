@@ -52,3 +52,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Elliptic-Rigidity-and-The-Price
 Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Related research draft
+
+- [Finite certificates for the entire deficit curve](research-drafts/finite-deficit-certificates/README.md): recover a finite positive atomic measure from adaptive exact endpoint values alone. The stopping proof uses four-read gap certificates and strict Jensen equality; finite checks are diagnostic, not a Lean formalization.
