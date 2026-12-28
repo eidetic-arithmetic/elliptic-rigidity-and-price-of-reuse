@@ -2,7 +2,7 @@
 
 **Jason Gray and Nick Etz** · With OpenAI ChatGPT assistance and Luna source searches
 
-[Guide](README.md) · [Cubic application](Transport.md#balanced-crowds)
+[Guide](README.md) · [Cubic application](Transport.md#balanced-cubic)
 
 ## The experiment
 
@@ -63,7 +63,7 @@ In particular the symmetric difference has size $o(k_0)$ by first discarding a f
 Put $s=\lambda\sqrt T/\log T$ with $0<\lambda<4\sqrt2$. The lower construction gives a single bin with at least
 $\exp((4\sqrt2-\lambda-o(1))\sqrt T/\log T)$ different reduced quotients after losing another $O(T)$ factor to select one dyadic height shell $J\le x<2J$. Since $1\le x-y\le xe^{-s}/P$, the shell grows without bound and $J\ge Pe^s/2$ when charging the original full primorial $P$. Use that full primorial in the bin width even if the selected set uses fewer primes.
 
-Send the three marks to any prescribed three among $D$ by a fixed rational projectivity, either directly ($n=1$) or after the [balanced cubic](Transport.md#balanced-crowds) ($n=3$). At most $n$ inputs give one output. Its height is comparable to $J^n$ and $q_D\ll_D J^{nb} e^{-s}$. Choose $Y=\lceil C_D J^{nb}e^{-s}\rceil$ with a sufficiently large fixed $C_D$. Then $\log Y\le nb T+O_D(1)$, $Y\to\infty$, and $h^b/Y\gg_D e^s$. In particular
+Send the three marks to any prescribed three among $D$ by a fixed rational projectivity, either directly ($n=1$) or after the [balanced cubic](Transport.md#balanced-cubic) ($n=3$). At most $n$ inputs give one output. Its height is comparable to $J^n$ and $q_D\ll_D J^{nb} e^{-s}$. Choose $Y=\lceil C_D J^{nb}e^{-s}\rceil$ with a sufficiently large fixed $C_D$. Then $\log Y\le nb T+O_D(1)$, $Y\to\infty$, and $h^b/Y\gg_D e^s$. In particular
 $$
 \limsup_{Y\to\infty}
 \frac{\log(2+E_D(Y))\,\log\log Y}{\sqrt{\log Y}}

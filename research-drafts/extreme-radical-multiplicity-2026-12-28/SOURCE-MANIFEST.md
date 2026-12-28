@@ -14,11 +14,11 @@ Jason Gray and Nick Etz; dated December 28, 2026 UTC. Source revision: `5ed4dc6d
 | FiniteQuartics.md | e9aa90fcf3ac1384f6c915ada769b0677bb490f7 | e2ca013b789b0779ccbf36f0ea4f4afa05b603db | Presentation edition / bounded excerpt |
 | quartic_count.py | e736dce04d8e92166c8e500271280b671fe95609 | e736dce04d8e92166c8e500271280b671fe95609 | Exact copy |
 | mean_checks.py | bbd81c4dcfb6af07eb1d2d96b9210943243fd590 | bbd81c4dcfb6af07eb1d2d96b9210943243fd590 | Exact copy |
-| Capacity.md | f395711997a5b97eb28eb68264821af7e091bad1 | 8e90eb1096b71661152317d158f6dea4e1cf84b4 | Presentation edition / bounded excerpt |
+| Capacity.md | f395711997a5b97eb28eb68264821af7e091bad1 | d9d03cd07b9eed61da6289f2516d111331ecb04e | Presentation edition / bounded excerpt |
 | Transport.md | c79ba99994a26e5698d3eaf4a0141ca00dab648d | 5324faace3f893be49c86e4ef0ee63a94fafae09 | Presentation edition / bounded excerpt |
 | Separation.md | e6c9e49ce77b5da838831c6e1024fe1a668daf47 | dee8e756d32be3679b4170f331766b687e793e18 | Presentation edition / bounded excerpt |
 | Shears.md | fc42e46aad4c12484a40ee852e6ae6a3072d06cd | fc42e46aad4c12484a40ee852e6ae6a3072d06cd | Exact copy |
-| Sharp.md | 8b3418e5df51adef8c24698cfb8c499c0d0f9833 | 8b3418e5df51adef8c24698cfb8c499c0d0f9833 | Exact copy |
+| Sharp.md | c831c59536d3b29d88d6a62a10fe1ec7596e2c1c | 8b3418e5df51adef8c24698cfb8c499c0d0f9833 | Exact copy |
 | Cusp.md | 366335090aa90286c40af1f50ef25e471bbc886e | 7058d75c268178c8495f48a4fda3121e38555815 | Presentation edition / bounded excerpt |
 | Overlap.md | 72168934d2067116f71152100855a8eb2c50cc10 | 49eda258eeafa1a76c2ce560ef1e3792746ca287 | Presentation edition / bounded excerpt |
 | Escape.md | 5e3f32988ab16e987f5535a8ba34e3296ea3f8eb | a43d06f2939539708010da4ca5ab066c313e109e | Presentation edition / bounded excerpt |

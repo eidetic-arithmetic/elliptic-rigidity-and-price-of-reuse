@@ -2,7 +2,7 @@
 
 **Jason Gray and Nick Etz** · With OpenAI ChatGPT assistance and Luna readers
 
-[Guide](README.md) · [The earlier fixed-slack reduction](Concentration.md#a-single-diagonal-equation-for-the-remaining-upper-bound)
+[Guide](README.md) · The earlier fixed-slack reduction
 
 ## The restricted counting problem
 
