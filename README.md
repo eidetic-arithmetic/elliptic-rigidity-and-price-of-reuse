@@ -56,3 +56,5 @@ Part of the Eidetic Arithmetic release program.
 ## Related research draft
 
 - [Finite certificates for the entire deficit curve](research-drafts/finite-deficit-certificates/README.md): recover a finite positive atomic measure from adaptive exact endpoint values alone. The stopping proof uses four-read gap certificates and strict Jensen equality; finite checks are diagnostic, not a Lean formalization.
+
+- [Three primitive sums on one radical (2026-12-28 research draft)](research-drafts/extreme-radical-multiplicity-2026-12-28/README.md): sharp multiplicity three, exact quartic parameterization, prime-order projection, and sharp entropy/record reductions. The unrestricted half exponent remains open.

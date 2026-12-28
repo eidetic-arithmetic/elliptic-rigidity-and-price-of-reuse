@@ -1,0 +1,15 @@
+# Arithmetic inputs and supporting reductions
+
+**Jason Gray and Nick Etz** · Research draft, December 28, 2026
+
+## Bounded lists
+
+Use the cited [OpenAI Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L253-L265) as an external theorem input. For any fixed rational marked line with $d$ marks, fixed $\rho>0$, choose an integer $m$ with $m\rho(d-2)>1$. On the $m$-fold product of that line, the logarithmic canonical height is $(d-2)\sum_i\log h_i+O(1)$ and the truncated count at good primes charges the union of prime supports. If all $m$ points have heights at least $Y^\rho$ and their radicals divide one integer at most $Y$, their tuple violates the inequality off the fixed proper exceptional locus for sufficiently large $Y$, at sufficiently small fixed tolerance. Include all finite exceptional charts in a proper polynomial locus. If the original set has more than the degree of this nonzero polynomial many distinct coordinates, the Cartesian power cannot lie entirely in its zero set (successive univariate interpolation). Hence the list size is uniformly bounded. For fixed bounded $Y$, the usual S-unit finiteness gives finite lists. This proves the bounded list statements used here.
+
+## Curve normalization
+
+An infinite sequence of rational points on a fixed proper locus of the square has an infinite subsequence on a curve component. A geometrically reducible component cannot contain such a sequence on a component not defined over the rationals: rational points on distinct conjugates lie on their finite intersection. Remove singular points and the finitely many omitted coordinates. The smooth normalization is then defined over the rationals, and both nonconstant projection heights are the corresponding map degrees times the same normalized ample height, up to smaller error. This gives the equal degrees in Three.md.
+
+## Quantitative exceptional equations
+
+Use [Alpöge, Anonymous and Claude, VojtaExplicitWith](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L334-L347) for the unmodified square with fixed modulus convention, tolerance $1/j$. The quantitative parameter in the cited statement has the form $e_j=\max(G(g),E_3((j+2)^a))$, where $G(g)$ is fixed for the fixed square, $E_k$ is $k$ iterations of $u\mapsto2^u$, and $a$ is the corresponding fixed exponent. The exceptional tests use nonzero polynomials in two fixed algebraically independent rational functions, total degree at most $e_j$ and coefficient one-norm at most $2^{e_j}$. There are at most $\exp(O(e_j^3))$ such tests; clearing fixed denominators and multiplying their nonzero numerator forms together with the fixed omitted-locus polynomial gives an exceptional polynomial of degree $\exp(O(e_j^3))$. This is the quantitative input used by Overlap. The external theorem itself is cited, not independently reconstructed in this package.
