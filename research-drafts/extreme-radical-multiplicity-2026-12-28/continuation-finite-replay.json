@@ -1,0 +1,26 @@
+{
+  "generation": [
+    {
+      "factors": 1,
+      "hits": 6,
+      "budgetBits": 23220
+    },
+    {
+      "factors": 2,
+      "hits": 21,
+      "budgetBits": 46439
+    },
+    {
+      "factors": 4,
+      "hits": 126,
+      "budgetBits": 92878
+    }
+  ],
+  "output": {
+    "inputs": 12,
+    "distinctOutputs": 36,
+    "inputBudgetBits": 23220,
+    "outputBudgetBits": 46439
+  },
+  "method": "Independent integer-arithmetic JavaScript replay from the two supplied fixtures; logarithms only select output fixture candidates."
+}

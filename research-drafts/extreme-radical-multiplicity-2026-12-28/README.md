@@ -20,3 +20,8 @@ For $D$ a configuration of $d\ge3$ distinct rational marks on the projective lin
 Finite replay independently enumerated 672 qualifying pairs at cap 5001, 672 distinct radicals, and peak 109 at budget 16,399,646,025,270. This is not evidence of an unrestricted global upper bound. No fresh Lean replay or independent complete proof audit is claimed.
 
 [Source manifest](SOURCE-MANIFEST.md) identifies the pinned edition and distinguishes presentation excerpts from exact copies. Internal research notes and unrelated manuscripts are not part of this release.
+
+
+## Continuation, December 28, 2026 UTC
+
+[New counting and generation results](CONTINUATION-2026-12-28.md) extend this edition with random-support lower coefficients, uniform restricted counts and prime-deletion resilience, short-equation escape, twist rigidity, shared-depth and arbitrary-multiplier bounds, distinct-output counts, and multigeneration estimates. The unrestricted upper half remains open. [Exact continuation source manifest](SOURCE-MANIFEST-CONTINUATION.md).
