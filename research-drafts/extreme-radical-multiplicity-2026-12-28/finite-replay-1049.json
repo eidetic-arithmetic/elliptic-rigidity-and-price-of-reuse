@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "method": "Independent exact rational arithmetic using BigInt, all coprime odd 0<r<s≤75; finite sample not symbolic or general proof",
+  "pairs": 582,
+  "curve_identities": 2328,
+  "group_law_projections": 1164
+}

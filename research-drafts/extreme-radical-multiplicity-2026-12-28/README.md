@@ -25,3 +25,8 @@ Finite replay independently enumerated 672 qualifying pairs at cap 5001, 672 dis
 ## Continuation, December 28, 2026 UTC
 
 [New counting and generation results](CONTINUATION-2026-12-28.md) extend this edition with random-support lower coefficients, uniform restricted counts and prime-deletion resilience, short-equation escape, twist rigidity, shared-depth and arbitrary-multiplier bounds, distinct-output counts, and multigeneration estimates. The unrestricted upper half remains open. [Exact continuation source manifest](SOURCE-MANIFEST-CONTINUATION.md).
+
+
+## Further continuation — December 28, 10:49 UTC
+
+[Independent starting lines and elliptic fields](CONTINUATION-1049.md): four independent elliptic directions at each qualifying quartic radical, connected-group restrictions, bounded-degree tangent independence, and fresh finite checks. The unrestricted half exponent remains open.
